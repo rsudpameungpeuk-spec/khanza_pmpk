@@ -41552,7 +41552,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         btnPemeliharaanInventaris = new widget.ButtonBig();
         btnPemeliharaanInventaris.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/iconfinder_preferences_6586102.png"))); 
-        btnPemeliharaanInventaris.setText("Pemeliharaan Inventaris");
+        btnPemeliharaanInventaris.setText("Pemeliharaan/ Kalibrasi Inventaris");
         btnPemeliharaanInventaris.setIconTextGap(0);
         btnPemeliharaanInventaris.setName("btnPemeliharaanInventaris"); 
         btnPemeliharaanInventaris.setPreferredSize(new java.awt.Dimension(200, 90));

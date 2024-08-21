@@ -37,6 +37,8 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
+    private DlgCariVaksinSatuSehat vaksin=new DlgCariVaksinSatuSehat(null,false);
+    private DlgCariRouteSatuSehat route=new DlgCariRouteSatuSehat(null,false);
     private PreparedStatement ps;
     private ResultSet rs;    
     private int i=0;
@@ -162,6 +164,82 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             public void keyReleased(KeyEvent e) {}
         });
         
+               route.addWindowListener(new WindowListener() {
+            @Override
+            public void windowOpened(WindowEvent e) {}
+            @Override
+            public void windowClosing(WindowEvent e) {}
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(route.getTable().getSelectedRow()!= -1){                    
+                    RouteCode.setText(route.getTable().getValueAt(route.getTable().getSelectedRow(),0).toString());
+                    RouteSystem.setText(route.getTable().getValueAt(route.getTable().getSelectedRow(),1).toString());
+                    RouteDisplay.setText(route.getTable().getValueAt(route.getTable().getSelectedRow(),2).toString());
+                                        
+                }
+                route.requestFocus();
+            }
+            @Override
+            public void windowIconified(WindowEvent e) {}
+            @Override
+            public void windowDeiconified(WindowEvent e) {}
+            @Override
+            public void windowActivated(WindowEvent e) {}
+            @Override
+            public void windowDeactivated(WindowEvent e) {}
+        }); 
+        
+        route.getTable().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {}
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                    route.dispose();
+                }  
+            }
+            @Override
+            public void keyReleased(KeyEvent e) {}
+        });
+        
+        vaksin.addWindowListener(new WindowListener() {
+            @Override
+            public void windowOpened(WindowEvent e) {}
+            @Override
+            public void windowClosing(WindowEvent e) {}
+            @Override
+            public void windowClosed(WindowEvent e) {
+                if(vaksin.getTable().getSelectedRow()!= -1){                    
+                    VaksinCode.setText(vaksin.getTable().getValueAt(vaksin.getTable().getSelectedRow(),0).toString());
+                    VaksinSystem.setText(vaksin.getTable().getValueAt(vaksin.getTable().getSelectedRow(),1).toString());
+                    VaksinDisplay.setText(vaksin.getTable().getValueAt(vaksin.getTable().getSelectedRow(),2).toString());
+                                        
+                }
+                vaksin.requestFocus();
+            }
+            @Override
+            public void windowIconified(WindowEvent e) {}
+            @Override
+            public void windowDeiconified(WindowEvent e) {}
+            @Override
+            public void windowActivated(WindowEvent e) {}
+            @Override
+            public void windowDeactivated(WindowEvent e) {}
+        }); 
+        
+        vaksin.getTable().addKeyListener(new KeyListener() {
+            @Override
+            public void keyTyped(KeyEvent e) {}
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                    vaksin.dispose();
+                }  
+            }
+            @Override
+            public void keyReleased(KeyEvent e) {}
+        });
+        
         ChkInput.setSelected(false);
         isForm();
     }
@@ -217,6 +295,9 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         DoseSystem = new widget.TextBox();
         DoseUnit = new widget.TextBox();
         VaksinSystem = new widget.TextBox();
+        btnVaksin = new widget.Button();
+        btnRoute = new widget.Button();
+        btnDose = new widget.Button();
 
         NamaBarang.setEditable(false);
         NamaBarang.setHighlighter(null);
@@ -469,13 +550,13 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         jLabel4.setText("Vaksin System :");
         jLabel4.setName("jLabel4"); // NOI18N
         FormInput.add(jLabel4);
-        jLabel4.setBounds(155, 10, 90, 23);
+        jLabel4.setBounds(150, 10, 90, 23);
 
         KodeBarang.setEditable(false);
         KodeBarang.setHighlighter(null);
         KodeBarang.setName("KodeBarang"); // NOI18N
         FormInput.add(KodeBarang);
-        KodeBarang.setBounds(410, 10, 80, 23);
+        KodeBarang.setBounds(440, 10, 110, 23);
 
         btnBarang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         btnBarang.setMnemonic('1');
@@ -492,7 +573,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnBarang);
-        btnBarang.setBounds(492, 10, 28, 23);
+        btnBarang.setBounds(550, 10, 28, 23);
 
         jLabel5.setText("Route Code :");
         jLabel5.setName("jLabel5"); // NOI18N
@@ -542,7 +623,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         jLabel10.setText("Display :");
         jLabel10.setName("jLabel10"); // NOI18N
         FormInput.add(jLabel10);
-        jLabel10.setBounds(526, 10, 60, 23);
+        jLabel10.setBounds(600, 10, 60, 23);
 
         VaksinDisplay.setHighlighter(null);
         VaksinDisplay.setName("VaksinDisplay"); // NOI18N
@@ -552,7 +633,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(VaksinDisplay);
-        VaksinDisplay.setBounds(590, 10, 140, 23);
+        VaksinDisplay.setBounds(660, 10, 140, 23);
 
         jLabel11.setText("Route System :");
         jLabel11.setName("jLabel11"); // NOI18N
@@ -567,7 +648,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(RouteSystem);
-        RouteSystem.setBounds(249, 40, 241, 23);
+        RouteSystem.setBounds(249, 40, 300, 23);
 
         RouteDisplay.setHighlighter(null);
         RouteDisplay.setName("RouteDisplay"); // NOI18N
@@ -577,17 +658,17 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(RouteDisplay);
-        RouteDisplay.setBounds(590, 40, 140, 23);
+        RouteDisplay.setBounds(660, 40, 140, 23);
 
         jLabel12.setText("Route Display :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(490, 40, 96, 23);
+        jLabel12.setBounds(560, 40, 96, 23);
 
         jLabel13.setText("Dose Unit :");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(490, 70, 96, 23);
+        jLabel13.setBounds(576, 70, 80, 23);
 
         jLabel14.setText("Dose System :");
         jLabel14.setName("jLabel14"); // NOI18N
@@ -602,7 +683,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(DoseSystem);
-        DoseSystem.setBounds(249, 70, 241, 23);
+        DoseSystem.setBounds(249, 70, 300, 23);
 
         DoseUnit.setHighlighter(null);
         DoseUnit.setName("DoseUnit"); // NOI18N
@@ -612,7 +693,7 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
             }
         });
         FormInput.add(DoseUnit);
-        DoseUnit.setBounds(590, 70, 70, 23);
+        DoseUnit.setBounds(660, 70, 70, 23);
 
         VaksinSystem.setHighlighter(null);
         VaksinSystem.setName("VaksinSystem"); // NOI18N
@@ -623,6 +704,57 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         });
         FormInput.add(VaksinSystem);
         VaksinSystem.setBounds(249, 10, 159, 23);
+
+        btnVaksin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnVaksin.setMnemonic('1');
+        btnVaksin.setToolTipText("Alt+1");
+        btnVaksin.setName("btnVaksin"); // NOI18N
+        btnVaksin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVaksinActionPerformed(evt);
+            }
+        });
+        btnVaksin.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnVaksinKeyPressed(evt);
+            }
+        });
+        FormInput.add(btnVaksin);
+        btnVaksin.setBounds(410, 10, 28, 23);
+
+        btnRoute.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnRoute.setMnemonic('1');
+        btnRoute.setToolTipText("Alt+1");
+        btnRoute.setName("btnRoute"); // NOI18N
+        btnRoute.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRouteActionPerformed(evt);
+            }
+        });
+        btnRoute.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnRouteKeyPressed(evt);
+            }
+        });
+        FormInput.add(btnRoute);
+        btnRoute.setBounds(550, 40, 28, 23);
+
+        btnDose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
+        btnDose.setMnemonic('1');
+        btnDose.setToolTipText("Alt+1");
+        btnDose.setName("btnDose"); // NOI18N
+        btnDose.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDoseActionPerformed(evt);
+            }
+        });
+        btnDose.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnDoseKeyPressed(evt);
+            }
+        });
+        FormInput.add(btnDose);
+        btnDose.setBounds(550, 70, 28, 23);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
@@ -900,6 +1032,36 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
         Valid.pindah(evt, DoseSystem, BtnSimpan);
     }//GEN-LAST:event_DoseUnitKeyPressed
 
+    private void btnVaksinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVaksinActionPerformed
+        vaksin.isCek();
+        vaksin.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        vaksin.setLocationRelativeTo(internalFrame1);
+        vaksin.setVisible(true);        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVaksinActionPerformed
+
+    private void btnVaksinKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnVaksinKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVaksinKeyPressed
+
+    private void btnRouteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRouteActionPerformed
+        route.isCek();
+        route.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        route.setLocationRelativeTo(internalFrame1);
+        route.setVisible(true); 
+    }//GEN-LAST:event_btnRouteActionPerformed
+
+    private void btnRouteKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnRouteKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRouteKeyPressed
+
+    private void btnDoseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDoseActionPerformed
+     DoseSystem.setText("http://unitsofmeasure.org/");
+    }//GEN-LAST:event_btnDoseActionPerformed
+
+    private void btnDoseKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnDoseKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnDoseKeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -943,6 +1105,9 @@ public final class SatuSehatMapingVaksin extends javax.swing.JDialog {
     private widget.TextBox VaksinDisplay;
     private widget.TextBox VaksinSystem;
     private widget.Button btnBarang;
+    private widget.Button btnDose;
+    private widget.Button btnRoute;
+    private widget.Button btnVaksin;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel10;
     private widget.Label jLabel11;

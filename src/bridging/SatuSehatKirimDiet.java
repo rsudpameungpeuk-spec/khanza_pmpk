@@ -39,14 +39,14 @@ import org.springframework.http.MediaType;
  * @author dosen
  */
 public final class SatuSehatKirimDiet extends javax.swing.JDialog {
-    private final DefaultTableModel tabMode;
+    private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
     private Connection koneksi=koneksiDB.condb();
     private PreparedStatement ps;
     private ResultSet rs;   
     private int i=0;
-    private String link="",json="",idpasien="",idpraktisi="";
+    private String link="",json="",idpasien="",idpraktisi="",iddokter="";
     private ApiSatuSehat api=new ApiSatuSehat();
     private HttpHeaders headers ;
     private HttpEntity requestEntity;
@@ -123,6 +123,78 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
         
+        tabMode2 = new DefaultTableModel(null, new String[]{
+            "P", "No.Rawat", "No.RM", "Nama Pasien", "No.KTP Pasien", "Kode Dokter", "Nama Dokter",
+            "No.KTP Dokter", "Kode Poli", "Nama Poli/Unit", "ID Lokasi Unit", "Stts Rawat", "Stts Lanjut",
+            "Tanggal Entry", "ID Encounter", "KATEGORI", "KODE", "SYSTEM", "DISPLAY", "NOTE", "ID ALLERGY"
+        }) {
+            @Override
+            public boolean isCellEditable(int rowIndex, int colIndex) {
+                boolean a = false;
+                if (colIndex == 0) {
+                    a = true;
+                }
+                return a;
+            }
+            Class[] types = new Class[]{
+                java.lang.Boolean.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+
+            @Override
+            public Class getColumnClass(int columnIndex) {
+                return types[columnIndex];
+            }
+        };
+        tbKamar.setModel(tabMode2);
+
+        //tbKamar.setDefaultRenderer(Object.class, new WarnaTable(panelJudul.getBackground(),tbKamar.getBackground()));
+        tbKamar.setPreferredScrollableViewportSize(new Dimension(500, 500));
+        tbKamar.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        for (i = 0; i < 21; i++) {
+            TableColumn column = tbKamar.getColumnModel().getColumn(i);
+            if (i == 0) {
+                column.setPreferredWidth(20);
+            } else if (i == 1) {
+                column.setPreferredWidth(150);
+            } else if (i == 2) {
+                column.setPreferredWidth(105);
+            } else if (i == 3) {
+                column.setPreferredWidth(70);
+            } else if (i == 4) {
+                column.setPreferredWidth(150);
+            } else if (i == 5) {
+                column.setPreferredWidth(110);
+            } else if (i == 6) {
+                column.setPreferredWidth(80);
+            } else if (i == 7) {
+                column.setPreferredWidth(150);
+            } else if (i == 8) {
+                column.setPreferredWidth(110);
+            } else if (i == 9) {
+                column.setPreferredWidth(80);
+            } else if (i == 10) {
+                column.setPreferredWidth(140);
+            } else if (i == 11) {
+                column.setPreferredWidth(210);
+            } else if (i == 12) {
+                column.setPreferredWidth(63);
+            } else if (i == 13) {
+                column.setPreferredWidth(63);
+            } else if (i == 14) {
+                column.setPreferredWidth(150);
+            } else if (i == 15) {
+                column.setPreferredWidth(215);
+            } else {
+                column.setPreferredWidth(150);
+            }
+        }
+        tbKamar.setDefaultRenderer(Object.class, new WarnaTable());
+
+        
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
@@ -188,9 +260,13 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         ppPilihSemua = new javax.swing.JMenuItem();
         ppBersihkan = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
+        TabRawat = new javax.swing.JTabbedPane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
+        internalFrame2 = new widget.InternalFrame();
+        Scroll1 = new widget.ScrollPane();
+        tbKamar = new widget.Table();
         jPanel3 = new javax.swing.JPanel();
         panelGlass8 = new widget.panelisi();
         jLabel7 = new widget.Label();
@@ -208,6 +284,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         jLabel16 = new widget.Label();
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
+        ChkBelumTerkirim = new widget.CekBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -252,7 +329,18 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         setUndecorated(true);
         setResizable(false);
 
-        internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Pengiriman Data Diet Satu Sehat ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        TabRawat.setBackground(new java.awt.Color(255, 255, 254));
+        TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
+        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
+        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        TabRawat.setName("TabRawat"); // NOI18N
+        TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                TabRawatMouseClicked(evt);
+            }
+        });
+
+        internalFrame1.setBorder(null);
         internalFrame1.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
         internalFrame1.setLayout(new java.awt.BorderLayout(1, 1));
@@ -266,6 +354,25 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         Scroll.setViewportView(tbObat);
 
         internalFrame1.add(Scroll, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengiriman Data Diet Satu Sehat", internalFrame1);
+
+        internalFrame2.setBorder(null);
+        internalFrame2.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        internalFrame2.setName("internalFrame2"); // NOI18N
+        internalFrame2.setLayout(new java.awt.BorderLayout(1, 1));
+
+        Scroll1.setName("Scroll1"); // NOI18N
+        Scroll1.setOpaque(true);
+
+        tbKamar.setName("tbKamar"); // NOI18N
+        Scroll1.setViewportView(tbKamar);
+
+        internalFrame2.add(Scroll1, java.awt.BorderLayout.CENTER);
+
+        TabRawat.addTab("Pengiriman Data Alergi Satu Sehat", internalFrame2);
+
+        getContentPane().add(TabRawat, java.awt.BorderLayout.CENTER);
 
         jPanel3.setName("jPanel3"); // NOI18N
         jPanel3.setOpaque(false);
@@ -373,7 +480,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-01-2024" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "14-04-2024" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -386,7 +493,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass9.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "06-01-2024" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "14-04-2024" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -424,11 +531,30 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
         });
         panelGlass9.add(BtnCari);
 
+        ChkBelumTerkirim.setBorder(null);
+        ChkBelumTerkirim.setText("Data belum terkirim");
+        ChkBelumTerkirim.setBorderPainted(true);
+        ChkBelumTerkirim.setBorderPaintedFlat(true);
+        ChkBelumTerkirim.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        ChkBelumTerkirim.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        ChkBelumTerkirim.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ChkBelumTerkirim.setIconTextGap(2);
+        ChkBelumTerkirim.setName("ChkBelumTerkirim"); // NOI18N
+        ChkBelumTerkirim.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                ChkBelumTerkirimItemStateChanged(evt);
+            }
+        });
+        ChkBelumTerkirim.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkBelumTerkirimActionPerformed(evt);
+            }
+        });
+        panelGlass9.add(ChkBelumTerkirim);
+
         jPanel3.add(panelGlass9, java.awt.BorderLayout.PAGE_START);
 
-        internalFrame1.add(jPanel3, java.awt.BorderLayout.PAGE_END);
-
-        getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
+        getContentPane().add(jPanel3, java.awt.BorderLayout.PAGE_END);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -538,7 +664,11 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(TabRawat.getSelectedIndex()==0){
         tampil();
+        }else{
+        tampil2();
+        }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnCariActionPerformed
 
@@ -551,7 +681,8 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnCariKeyPressed
 
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
-        for(i=0;i<tbObat.getRowCount();i++){
+        if(TabRawat.getSelectedIndex()==0){
+            for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 try {
                     idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
@@ -619,7 +750,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                                             "}," +
                                             "\"text\" : {" +
                                                 "\"status\" : \"additional\"," +
-                                                "\"div\" : \""+tbObat.getValueAt(i,7).toString()+"\"" +
+                                                "\"div\" : \""+tbObat.getValueAt(i,7).toString().toLowerCase().replaceAll("\n","<br>").replaceAll("\t", " ")+"\"" +
                                             "}" +
                                         "}" +
                                     "]" +
@@ -647,6 +778,98 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                 }
             }
         }
+        }else if(TabRawat.getSelectedIndex()==1){
+                    for (i = 0; i < tbKamar.getRowCount(); i++) {
+            if (tbKamar.getValueAt(i, 0).toString().equals("true")) {
+                try {
+//                    true, rs.getString("no_rawat"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"),
+//                                rs.getString("no_ktp"), rs.getString("kd_dokter"), rs.getString("nama"), rs.getString("ktpdokter"), rs.getString("kd_poli"), rs.getString("nm_poli"),
+//                                rs.getString("id_lokasi_satusehat"), rs.getString("stts"), rs.getString("status_lanjut"), rs.getString("tgl_perawatan"), rs.getString("id_encounter"), rs.getString("category"),
+//                                rs.getString("allergy_code"), rs.getString("system"), rs.getString("display"), rs.getString("note"), rs.getString("id_allergy")
+                    iddokter = cekViaSatuSehat.tampilIDParktisi(tbKamar.getValueAt(i, 7).toString());
+                    idpasien = cekViaSatuSehat.tampilIDPasien(tbKamar.getValueAt(i, 4).toString());
+                    try {
+                        headers = new HttpHeaders();
+                        headers.setContentType(MediaType.APPLICATION_JSON);
+                        headers.add("Authorization", "Bearer " + api.TokenSatuSehat());
+
+                        json = "{\n"
+                                + "    \"resourceType\": \"AllergyIntolerance\",\n"
+                                + "    \"identifier\": [\n"
+                                + "        {\n"
+                                + "            \"system\": \"http://sys-ids.kemkes.go.id/allergy/" + koneksiDB.IDSATUSEHAT() + "\",\n"
+                                + "            \"use\": \"official\",\n"
+                                + "            \"value\": \"" + tbKamar.getValueAt(i, 1).toString().replaceAll("/", "") + "\"\n"
+                                + "        }\n"
+                                + "    ],\n"
+                                + "    \"clinicalStatus\": {\n"
+                                + "        \"coding\": [\n"
+                                + "            {\n"
+                                + "                \"system\": \"http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical\",\n"
+                                + "                \"code\": \"active\",\n"
+                                + "                \"display\": \"Active\"\n"
+                                + "            }\n"
+                                + "        ]\n"
+                                + "    },\n"
+                                + "    \"verificationStatus\": {\n"
+                                + "        \"coding\": [\n"
+                                + "            {\n"
+                                + "                \"system\": \"http://terminology.hl7.org/CodeSystem/allergyintolerance-verification\",\n"
+                                + "                \"code\": \"confirmed\",\n"
+                                + "                \"display\": \"Confirmed\"\n"
+                                + "            }\n"
+                                + "        ]\n"
+                                + "    },\n"
+                                + "    \"category\": [\n"
+                                + "        \"" + tbKamar.getValueAt(i, 15).toString().replaceAll("Makanan", "food").replaceAll("Medication", "medication").replaceAll("Lingkungan", "environment").replaceAll("Biologis", "biologic") + "\"\n"
+                                + "    ],\n"
+                                + "    \"code\": {\n"
+                                + "        \"coding\": [\n"
+                                + "            {\n"
+                                + "                \"system\": \"" + tbKamar.getValueAt(i, 17).toString() + "\",\n"
+                                + "                \"code\": \"" + tbKamar.getValueAt(i, 16).toString() + "\",\n"
+                                + "                \"display\": \"" + tbKamar.getValueAt(i, 18).toString() + "\"\n"
+                                + "            }\n"
+                                + "        ],\n"
+                                + "        \"text\": \"" + tbKamar.getValueAt(i, 19).toString() + "\"\n"
+                                + "    },\n"
+                                + "    \"patient\": {\n"
+                                + "        \"reference\": \"Patient/" + idpasien + "\",\n"
+                                + "        \"display\": \"" + tbKamar.getValueAt(i, 3).toString() + "\"\n"
+                                + "    },\n"
+                                + "    \"encounter\": {\n"
+                                + "        \"reference\": \"Encounter/" + tbKamar.getValueAt(i, 14).toString() + "\",\n"
+                                + "        \"display\": \"Kunjungan " + tbKamar.getValueAt(i, 3).toString() + "\"\n"
+                                + "    },\n"
+                                + "    \"recordedDate\": \"" + tbKamar.getValueAt(i, 13).toString() + "\",\n"
+                                + "    \"recorder\": {\n"
+                                + "        \"reference\": \"Practitioner/" + iddokter + "\"\n"
+                                + "    }\n"
+                                + "}";
+                        System.out.println("URL : " + link + "/AllergyIntolerance");
+                        System.out.println("Request JSON : " + json);
+                        requestEntity = new HttpEntity(json, headers);
+//                        System.out.println(headers.toString());
+                        json = api.getRest().exchange(link + "/AllergyIntolerance", HttpMethod.POST, requestEntity, String.class).getBody();
+                        System.out.println("Result JSON : " + json);
+                        root = mapper.readTree(json);
+                        response = root.path("id");
+                        if (!response.asText().equals("")) {
+                            Sequel.menyimpan("satu_sehat_allergy", "?,?", "No.Rawat", 2, new String[]{
+                                tbKamar.getValueAt(i, 1).toString(), response.asText()
+                            });
+                            //tag update encounter
+
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Notifikasi Bridging : " + e);
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : " + e);
+                }
+            }
+        }
+        }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
     private void ppPilihSemuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPilihSemuaActionPerformed
@@ -662,7 +885,8 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     }//GEN-LAST:event_ppBersihkanActionPerformed
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
-        for(i=0;i<tbObat.getRowCount();i++){
+        if(TabRawat.getSelectedIndex()==0){
+                   for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 try {
                     idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
@@ -750,11 +974,22 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                 }
             }
         }
+        }else if(TabRawat.getSelectedIndex()==1){
+            
+        }
+        
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
-        TCari.setText("");
-        tampil();
+        if(TabRawat.getSelectedIndex()==0){
+           TCari.setText("");
+           tampil();
+        }else if(TabRawat.getSelectedIndex()==1){
+            tampil2();
+            TCari.setText("");
+        }
+
+        
     }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -765,6 +1000,24 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
             Valid.pindah(evt, BtnPrint, BtnKeluar);
         }
     }//GEN-LAST:event_BtnAllKeyPressed
+
+    private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
+        if(TabRawat.getSelectedIndex()==0){
+            tampil();
+        }else if(TabRawat.getSelectedIndex()==1){
+            tampil2();
+        }
+    }//GEN-LAST:event_TabRawatMouseClicked
+
+    private void ChkBelumTerkirimItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_ChkBelumTerkirimItemStateChanged
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        tampil();
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ChkBelumTerkirimItemStateChanged
+
+    private void ChkBelumTerkirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ChkBelumTerkirimActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ChkBelumTerkirimActionPerformed
 
     /**
     * @param args the command line arguments
@@ -789,13 +1042,17 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private widget.Button BtnKirim;
     private widget.Button BtnPrint;
     private widget.Button BtnUpdate;
+    private widget.CekBox ChkBelumTerkirim;
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private widget.Label LCount;
     private widget.editorpane LoadHTML;
     private widget.ScrollPane Scroll;
+    private widget.ScrollPane Scroll1;
     private widget.TextBox TCari;
+    private javax.swing.JTabbedPane TabRawat;
     private widget.InternalFrame internalFrame1;
+    private widget.InternalFrame internalFrame2;
     private widget.Label jLabel15;
     private widget.Label jLabel16;
     private widget.Label jLabel17;
@@ -806,6 +1063,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private widget.panelisi panelGlass9;
     private javax.swing.JMenuItem ppBersihkan;
     private javax.swing.JMenuItem ppPilihSemua;
+    private widget.Table tbKamar;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     
@@ -871,7 +1129,9 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
                    "and satu_sehat_diet.tanggal=catatan_adime_gizi.tanggal "+
                    "where catatan_adime_gizi.instruksi<>'' and nota_inap.tanggal between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
-                   "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) "));
+                   "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.no_ktp like ? or pegawai.nama like ?) ")+
+                   "order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
+                   "reg_periksa.no_rawat,catatan_adime_gizi.tanggal");
             try {
                 ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
                 ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
@@ -914,5 +1174,77 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     
     public JTable getTable(){
         return tbObat;
+    }
+    
+    private void tampil2() {
+        Valid.tabelKosong(tabMode2);
+        try {
+            String belumterkirim = "";
+            if (ChkBelumTerkirim.isSelected() == true) {
+                belumterkirim = " satu_sehat_allergy.id_allergy IS NULL and ";
+            } else {
+                belumterkirim = "";
+            }
+            ps = koneksi.prepareStatement(
+                    "select reg_periksa.no_rawat,pasien.nm_pasien, pasien.no_ktp,pegawai.nama,pegawai.no_ktp AS ktpdokter,poliklinik.nm_poli,satu_sehat_mapping_lokasi_ralan.id_lokasi_satusehat,"+
+                    "reg_periksa.stts,reg_periksa.status_lanjut,reg_periksa.kd_dokter,reg_periksa.kd_poli,reg_periksa.no_rkm_medis,satu_sehat_encounter.id_encounter,alergi_pasien.allergy_code,"+
+                    "satu_sehat_ref_allergy.system,satu_sehat_ref_allergy.display,alergi_pasien.note,DATE_FORMAT(alergi_pasien.tgl_perawatan, '%Y-%m-%dT%H:%i:%s+00:00') AS tgl_perawatan,alergi_pasien.nippetugas,"+
+                    "pegawai.nama AS petugasallergy,alergi_pasien.category,satu_sehat_allergy.id_allergy FROM reg_periksa INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis "+
+                    "INNER JOIN poliklinik ON reg_periksa.kd_poli = poliklinik.kd_poli INNER JOIN satu_sehat_mapping_lokasi_ralan ON satu_sehat_mapping_lokasi_ralan.kd_poli = poliklinik.kd_poli "+
+                    "INNER JOIN satu_sehat_encounter ON satu_sehat_encounter.no_rawat = reg_periksa.no_rawat INNER JOIN alergi_pasien ON reg_periksa.no_rawat = alergi_pasien.no_rawat "+
+                    "INNER JOIN pegawai ON pegawai.nik = alergi_pasien.nippetugas INNER JOIN satu_sehat_ref_allergy ON alergi_pasien.allergy_code = satu_sehat_ref_allergy.kode INNER JOIN "+
+                    "satu_sehat_ref_allergy_reaction ON alergi_pasien.reactioncode = satu_sehat_ref_allergy_reaction.kode LEFT JOIN satu_sehat_allergy ON reg_periksa.no_rawat = satu_sehat_allergy.no_rawat "+
+                    "where " + belumterkirim + " reg_periksa.tgl_registrasi between ? and ?" +
+                     (TCari.getText().equals("") ? "" : "and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
+                     "pasien.nm_pasien like ? or pasien.no_ktp like ? or pegawai.nama like ? or poliklinik.nm_poli like ? or "+
+                     "reg_periksa.stts like ? or reg_periksa.status_lanjut like ?)") + " order by reg_periksa.tgl_registrasi,reg_periksa.jam_reg");
+            try {
+                ps.setString(1, Valid.SetTgl(DTPCari1.getSelectedItem() + ""));
+                ps.setString(2, Valid.SetTgl(DTPCari2.getSelectedItem() + ""));
+                if (!TCari.getText().equals("")) {
+                    ps.setString(3, "%" + TCari.getText() + "%");
+                    ps.setString(4, "%" + TCari.getText() + "%");
+                    ps.setString(5, "%" + TCari.getText() + "%");
+                    ps.setString(6, "%" + TCari.getText() + "%");
+                    ps.setString(7, "%" + TCari.getText() + "%");
+                    ps.setString(8, "%" + TCari.getText() + "%");
+                    ps.setString(9, "%" + TCari.getText() + "%");
+                    ps.setString(10, "%" + TCari.getText() + "%");
+                }
+                rs = ps.executeQuery();
+                while (rs.next()) {
+                //    if (cekflagging.GeneralConsentSatuSehat(rs.getString("no_rkm_medis")) == true) {
+                        if (rs.getString("id_encounter").equals("")) {
+                            tabMode2.addRow(new Object[]{
+                                true, rs.getString("no_rawat"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"),
+                                rs.getString("no_ktp"), rs.getString("kd_dokter"), rs.getString("nama"), rs.getString("ktpdokter"), rs.getString("kd_poli"), rs.getString("nm_poli"),
+                                rs.getString("id_lokasi_satusehat"), rs.getString("stts"), rs.getString("status_lanjut"), rs.getString("tgl_perawatan"), rs.getString("id_encounter"), rs.getString("category"),
+                                rs.getString("allergy_code"), rs.getString("system"), rs.getString("display"), rs.getString("note"), rs.getString("id_allergy")
+                            });
+                        } else {
+                            tabMode2.addRow(new Object[]{
+                                false, rs.getString("no_rawat"), rs.getString("no_rkm_medis"), rs.getString("nm_pasien"),
+                                rs.getString("no_ktp"), rs.getString("kd_dokter"), rs.getString("nama"), rs.getString("ktpdokter"), rs.getString("kd_poli"), rs.getString("nm_poli"),
+                                rs.getString("id_lokasi_satusehat"), rs.getString("stts"), rs.getString("status_lanjut"), rs.getString("tgl_perawatan"), rs.getString("id_encounter"), rs.getString("category"),
+                                rs.getString("allergy_code"), rs.getString("system"), rs.getString("display"), rs.getString("note"), rs.getString("id_allergy")
+                            });
+                        }
+
+                    }
+            //    }
+            } catch (Exception e) {
+                System.out.println("Notif : " + e);
+            } finally {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (ps != null) {
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notifikasi : " + e);
+        }
+        LCount.setText("" + tabMode2.getRowCount());
     }
 }

@@ -191,9 +191,9 @@ public class DlgCekNoRM extends javax.swing.JDialog {
 
         jLabel28.setForeground(new java.awt.Color(0, 131, 62));
         jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel28.setText("No Rekam Medis Pasien : ");
+        jLabel28.setText("No Rekam Medis Pasien/ NIK : ");
         jLabel28.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
-        jLabel28.setPreferredSize(new java.awt.Dimension(250, 75));
+        jLabel28.setPreferredSize(new java.awt.Dimension(300, 75));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 14;
@@ -319,7 +319,15 @@ public class DlgCekNoRM extends javax.swing.JDialog {
             form.setLocationRelativeTo(jPanel1);
             this.dispose();
             form.setVisible(true);
-        } else {
+        }else if(Sequel.cariInteger("select count(no_ktp) from pasien where pasien.no_ktp='" + NoRMPasien.getText() + "'") == 1) {
+            DlgRegistrasiWalkIn form = new DlgRegistrasiWalkIn(null, true);
+            form.setPasien(NoRMPasien.getText());
+            form.setSize(this.getWidth(), this.getHeight());
+            form.setLocationRelativeTo(jPanel1);
+            this.dispose();
+            form.setVisible(true);
+        }
+        else {
             JOptionPane.showMessageDialog(rootPane, "No Rekam Medis tidak terdaftar ");
         }
         

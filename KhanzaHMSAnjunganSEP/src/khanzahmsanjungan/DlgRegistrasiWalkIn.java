@@ -266,6 +266,7 @@ public class DlgRegistrasiWalkIn extends javax.swing.JDialog {
         KdBayar = new widget.TextBox();
         btnBayar = new component.Button();
         NmBayar = new widget.TextBox();
+        BtnClose = new widget.ButtonBig();
         jPanel3 = new javax.swing.JPanel();
         btnSimpan = new component.Button();
         btnKeluar = new component.Button();
@@ -582,6 +583,25 @@ public class DlgRegistrasiWalkIn extends javax.swing.JDialog {
         jPanel2.add(NmBayar);
         NmBayar.setBounds(390, 220, 420, 40);
 
+        BtnClose.setBackground(new java.awt.Color(255, 255, 255));
+        BtnClose.setForeground(new java.awt.Color(51, 51, 51));
+        BtnClose.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/exit.png"))); // NOI18N
+        BtnClose.setMnemonic('U');
+        BtnClose.setToolTipText("Alt+U");
+        BtnClose.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        BtnClose.setHorizontalTextPosition(javax.swing.SwingConstants.TRAILING);
+        BtnClose.setIconTextGap(2);
+        BtnClose.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        BtnClose.setPreferredSize(new java.awt.Dimension(100, 75));
+        BtnClose.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
+        BtnClose.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCloseActionPerformed(evt);
+            }
+        });
+        jPanel2.add(BtnClose);
+        BtnClose.setBounds(980, 0, 100, 75);
+
         jPanel1.add(jPanel2, java.awt.BorderLayout.CENTER);
 
         jPanel3.setBackground(new java.awt.Color(238, 238, 255));
@@ -795,6 +815,10 @@ public class DlgRegistrasiWalkIn extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_NmBayarKeyPressed
 
+    private void BtnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCloseActionPerformed
+        dispose();
+    }//GEN-LAST:event_BtnCloseActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -813,6 +837,7 @@ public class DlgRegistrasiWalkIn extends javax.swing.JDialog {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private component.TextBox Biaya;
+    private widget.ButtonBig BtnClose;
     private widget.TextBox KdBayar;
     private component.Label LblKdDokter;
     private component.Label LblKdPoli;
