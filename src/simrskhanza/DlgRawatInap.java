@@ -12,6 +12,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import grafikanalisa.grafiksqlttv;
 import inventory.DlgCariObat2;
 import inventory.DlgCariObat3;
 import inventory.DlgCopyResep;
@@ -20,6 +21,7 @@ import inventory.DlgPermintaanResepPulang;
 import inventory.DlgPermintaanStokPasien;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -148,6 +150,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
             Beban_Jasa_Medik_Paramedis_Tindakan_Ranap="",Utang_Jasa_Medik_Paramedis_Tindakan_Ranap="",Beban_KSO_Tindakan_Ranap="",Utang_KSO_Tindakan_Ranap="",
             Beban_Jasa_Sarana_Tindakan_Ranap="",Utang_Jasa_Sarana_Tindakan_Ranap="",Beban_Jasa_Menejemen_Tindakan_Ranap="",Utang_Jasa_Menejemen_Tindakan_Ranap="",
             HPP_BHP_Tindakan_Ranap="",Persediaan_BHP_Tindakan_Ranap="",kode_poli="",kamar="",jenisbayar="";
+    Dimension screen=Toolkit.getDefaultToolkit().getScreenSize();
 
     /** Creates new form DlgRawatInap
      * @param parent
@@ -8940,7 +8943,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Table tbRawatDrPr;
     private widget.Table tbRawatPr;
     // End of variables declaration//GEN-END:variables
-    private widget.Button BtnSkorBromagePascaAnestesi,BtnPenilaianPreInduksi,BtnHasilPemeriksaanUSGUrologi,BtnHasilPemeriksaanUSGGynecologi,BtnHasilPemeriksaanEKG,BtnHasilPemeriksaanUSGNeonatus,BtnHasilEndoskopiFaringLaring,BtnHasilEndoskopiHidung;
+    private widget.Button BtnSkorBromagePascaAnestesi,BtnPenilaianPreInduksi,BtnHasilPemeriksaanUSGUrologi,BtnHasilPemeriksaanUSGGynecologi,BtnHasilPemeriksaanEKG,BtnHasilPemeriksaanUSGNeonatus,BtnHasilEndoskopiFaringLaring,BtnHasilEndoskopiHidung,BtnGrafikTTV;
     
     public void tampilDr() {
         Valid.tabelKosong(tabModeDr);
@@ -10183,6 +10186,27 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         BtnHasilEndoskopiHidung.setRoundRect(false);
         BtnHasilEndoskopiHidung.addActionListener(this::BtnHasilEndoskopiHidungActionPerformed);
         
+        BtnGrafikTTV = new widget.Button();
+        BtnGrafikTTV.setForeground(new java.awt.Color(0, 0, 0));
+        BtnGrafikTTV.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Bar Chart.png"))); // NOI18N
+        BtnGrafikTTV.setMnemonic('4');
+        BtnGrafikTTV.setText("Grafik TTV");
+        BtnGrafikTTV.setToolTipText("");
+        BtnGrafikTTV.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnGrafikTTV.setGlassColor(new java.awt.Color(255, 153, 153));
+        BtnGrafikTTV.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnGrafikTTV.setName("BtnGrafikTTV"); // NOI18N
+        BtnGrafikTTV.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnGrafikTTVActionPerformed(evt);
+            }
+        });
+        panelGlass12.add(BtnGrafikTTV);
+        BtnGrafikTTV.setBounds(1080, 230, 160, 30);
+        
+        
+        
+        
         FormMenu.add(BtnRiwayat);
         FormMenu.add(BtnResepObat);
         FormMenu.add(BtnCopyResep);
@@ -10272,5 +10296,16 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
         FormMenu.add(BtnPenilaianTambahanMelarikanDiri);
     }
+    
+    private void BtnGrafikTTVActionPerformed(java.awt.event.ActionEvent evt) {                                             
+        grafiksqlttv kas = new grafiksqlttv("Grafik TTV Pasien "+TPasien.getText(),
+            "select DATE_FORMAT(tgl_perawatan , '%d/%m/%Y') as tgl,jam_rawat,replace(suhu_tubuh,',','.') as suhu_tubuh,nadi,respirasi,spo2 from pemeriksaan_ranap where no_rawat='"+TNoRw.getText()+"' and suhu_tubuh <>''", "Suhu","Nadi","Respirasi","Spo2");
+        kas.setModal(true);
+        kas.setAlwaysOnTop(true);
+        kas.setLocationRelativeTo(internalFrame1);
+        kas.setSize(screen.width, 600);
+        kas.setLocation(0, 100);
+        kas.setVisible(true);
+    } 
     
 }

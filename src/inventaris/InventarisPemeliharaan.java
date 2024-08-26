@@ -120,7 +120,7 @@ public final class InventarisPemeliharaan extends javax.swing.JDialog {
                 column.setPreferredWidth(125);
             }
         }
-        tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTableKalibrasi());
+        tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
 
         UraianKegiatan.setDocument(new batasInput((int) 255).getKata(UraianKegiatan));
         Biaya.setDocument(new batasInput((int) 15).getOnlyAngka(Biaya));
@@ -1027,7 +1027,7 @@ public final class InventarisPemeliharaan extends javax.swing.JDialog {
                 if (Sequel.mengedittf("pemeliharaan_inventaris", "no_inventaris=? and tanggal=?", "no_inventaris=?,tanggal=?,uraian_kegiatan=?,nip=?,pelaksana=?,biaya=?,jenis_pemeliharaan=?,tanggalexpire=?", 10, new String[]{
                     NoInventaris.getText(), Valid.SetTgl(Tanggal.getSelectedItem() + ""), UraianKegiatan.getText(), NIP.getText(),
                     Pelaksana.getSelectedItem().toString(), Biaya.getText(), Status.getSelectedItem().toString(),
-                    tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(), 0).toString(), tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(), 7).toString(), Valid.SetTgl(TanggalExpire.getSelectedItem() + "")
+                    tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(), 0).toString(), tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(), 7).toString(),Valid.SetTgl(TanggalExpire.getSelectedItem() + "")
                 }) == true) {
                     tampil();
                     emptTeks();

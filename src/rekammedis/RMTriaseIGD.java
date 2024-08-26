@@ -4780,7 +4780,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TNoRw.setText(norwt);
         TNoRM.setText(norm);
         TPasien.setText(namapasien);
-        TCari.setText(norwt);   
+        TCari.setText(norwt);  
+    //    TanggalKunjungan.setSelectedItem(Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg),%d-%m-%Y %H:%i:%s) from reg_periksa where reg_periksa.no_rawat=?",norwt));
     }
     
     public void tampilPemeriksaan() {        
@@ -5144,6 +5145,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         BtnTambahPemeriksaan1.setEnabled(akses.getmaster_triase_pemeriksaan());
         BtnTambahSkala1.setEnabled(akses.getmaster_triase_skala1());
         BtnTambahSkala2.setEnabled(akses.getmaster_triase_skala3());
+        
         
         if(akses.getjml2()>=1){
             btnPrimerPetugas.setEnabled(false);
