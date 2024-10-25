@@ -14528,7 +14528,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private void btn_riwayatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btn_riwayatKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_btn_riwayatKeyPressed
-
+/*
     private void PanggilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PanggilActionPerformed
         if(Sequel.cariIsi("SELECT nomor from antripendaftaran_nomor WHERE status='0' and date_format(jam, '%Y-%m-%d')=current_date ORDER BY jam ASC LIMIT 1").equals("")){
             JOptionPane.showMessageDialog(null,"Antrian sudah habis mbak, jangan di pencet terus");
@@ -14539,7 +14539,29 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             //and date_format(jam,'%Y-%m-%d')=current_date
         }
     }//GEN-LAST:event_PanggilActionPerformed
+*/
+    private void PanggilActionPerformed(java.awt.event.ActionEvent evt) {                                        
 
+        // Cek apakah ada nomor antrian yang belum dipanggil (status = 0)
+        if (Sequel.cariIsi("SELECT nomor FROM antripendaftaran_nomor WHERE status='0' AND date_format(jam, '%Y-%m-%d')=current_date ORDER BY CAST(nomor AS UNSIGNED) ASC LIMIT 1").equals("")) {
+            // Jika tidak ada antrian yang tersedia, tampilkan pesan
+            JOptionPane.showMessageDialog(null, "Antrian sudah habis mbak, jangan di pencet terus");
+        } else {
+            // Ambil nomor antrian paling kecil yang belum dipanggil
+            String nomorTerkecil = Sequel.cariIsi("SELECT nomor FROM antripendaftaran_nomor WHERE status='0' AND date_format(jam, '%Y-%m-%d')=current_date ORDER BY CAST(nomor AS UNSIGNED) ASC LIMIT 1");
+
+            // Set text field nomor antrian dengan nomor yang diperoleh
+            nomor_antrian.setText(nomorTerkecil);
+
+            // Hitung sisa antrian yang belum dipanggil
+            String sisaAntrian = Sequel.cariIsi("SELECT COUNT(nomor) FROM antripendaftaran_nomor WHERE status='0' AND date_format(jam, '%Y-%m-%d')=current_date");
+            sisa_antrian.setText(sisaAntrian);
+
+            // Update status nomor antrian yang dipanggil menjadi '1' (sudah dipanggil) dan tentukan loketnya
+            Sequel.mengedit("antripendaftaran_nomor", "nomor='" + nomorTerkecil + "' AND date_format(jam,'%Y-%m-%d')=current_date", "status='1', loket='" + loket_antrian.getSelectedItem().toString() + "'");
+        }
+    }
+    
     private void PanggilKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PanggilKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_PanggilKeyPressed

@@ -904,7 +904,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         jLabel28.setBounds(362, 10, 90, 23);
 
         PrimerTanggalTriase.setForeground(new java.awt.Color(50, 70, 50));
-        PrimerTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2022 22:54:21" }));
+        PrimerTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-08-2024 18:35:13" }));
         PrimerTanggalTriase.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         PrimerTanggalTriase.setName("PrimerTanggalTriase"); // NOI18N
         PrimerTanggalTriase.setOpaque(false);
@@ -1331,7 +1331,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         jLabel37.setBounds(362, 10, 90, 23);
 
         SekunderTanggalTriase.setForeground(new java.awt.Color(50, 70, 50));
-        SekunderTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2022 22:54:22" }));
+        SekunderTanggalTriase.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-08-2024 18:35:14" }));
         SekunderTanggalTriase.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         SekunderTanggalTriase.setName("SekunderTanggalTriase"); // NOI18N
         SekunderTanggalTriase.setOpaque(false);
@@ -1625,10 +1625,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         jLabel18.setBounds(0, 40, 89, 23);
 
         TanggalKunjungan.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalKunjungan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2022 22:54:22" }));
+        TanggalKunjungan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-08-2024 18:35:14" }));
         TanggalKunjungan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalKunjungan.setName("TanggalKunjungan"); // NOI18N
         TanggalKunjungan.setOpaque(false);
+        TanggalKunjungan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TanggalKunjunganActionPerformed(evt);
+            }
+        });
         TanggalKunjungan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKunjunganKeyPressed(evt);
@@ -1784,7 +1789,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2022" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-08-2024" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1798,7 +1803,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-06-2022" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23-08-2024" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1854,7 +1859,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         PanelAccor.setPreferredSize(new java.awt.Dimension(470, 43));
         PanelAccor.setLayout(new java.awt.BorderLayout(1, 1));
 
-        ChkAccor.setBackground(new java.awt.Color(255,250,250));
+        ChkAccor.setBackground(new java.awt.Color(255, 250, 250));
         ChkAccor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kiri.png"))); // NOI18N
         ChkAccor.setSelected(true);
         ChkAccor.setFocusable(false);
@@ -4394,7 +4399,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                 param.put("tanggallahir",rs.getDate("tgl_lahir"));
                                 param.put("jk",rs.getString("jk").replaceAll("L","Laki-Laki").replaceAll("P","Perempuan"));
                                 param.put("tanggalkunjungan",rs.getDate("tgl_kunjungan"));
-                                param.put("jamkunjungan",rs.getString("tgl_kunjungan").toString().substring(11,19));
+                                param.put("jamkunjungan",rs.getString("tgl_kunjungan").substring(11,19));
                                 param.put("caradatang",rs.getString("cara_masuk"));
                                 param.put("macamkasus",rs.getString("macam_kasus"));
                                 param.put("keluhanutama",rs.getString("anamnesa_singkat"));
@@ -4491,6 +4496,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             }
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
+
+    private void TanggalKunjunganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TanggalKunjunganActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TanggalKunjunganActionPerformed
 
     /**
     * @param args the command line arguments
@@ -4781,7 +4790,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         TNoRM.setText(norm);
         TPasien.setText(namapasien);
         TCari.setText(norwt);  
-    //    TanggalKunjungan.setSelectedItem(Sequel.cariIsi("select DATE_FORMAT(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg),%d-%m-%Y %H:%i:%s) from reg_periksa where reg_periksa.no_rawat=?",norwt));
+        TanggalKunjungan.setSelectedItem(Sequel.cariIsi("select concat (reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?",norwt));
     }
     
     public void tampilPemeriksaan() {        
